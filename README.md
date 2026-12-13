@@ -1,31 +1,42 @@
-<p align="center"><img src="logo.svg" width="110" alt="Wher logo"></p>
+<p align="center"><img src="logo.svg" width="96" alt="logo"></p>
 
-<h1 align="center">Wher — وسیله‌م کجاست؟</h1>
+<h1 align="center">Kian Arvand — Portfolio Template</h1>
 
-<p align="center">A fast, offline-first PWA to remember where you put things. Built by <a href="https://TheRITM.cv">RITM</a>.</p>
+<p align="center">
+A bold, interactive personal portfolio for a <b>fictional</b> creative developer.<br>
+Fork it, swap the content, ship your own in an afternoon.<br><br>
+<a href="https://iamritm.github.io/Wher/"><b>Live demo →</b></a>
+</p>
 
-## Features
+## ✦ Highlights
 
-- 📷 Add any item with a photo (auto-compressed) and its place
-- 🔎 Instant search across names, places, tags and notes (Persian-aware)
-- 📍 Nested places like `Bedroom › Closet › Drawer 2`, auto-created as you type
-- ▦ Printable QR labels for boxes and drawers that open straight to their contents
-- 📲 Installable PWA, works fully offline
-- 🔒 Private by design: data stays on your device (IndexedDB)
-- 💾 Backup and restore as JSON
+- Animated preloader and split-line hero reveal
+- Interactive particle field that reacts to your cursor
+- Custom cursor, magnetic buttons and 3D tilt cards
+- Filterable project grid with generative artwork and detail modal (no images needed)
+- ⌘K / Ctrl+K command palette
+- Dark / light theme with View Transitions
+- Animated counters, infinite skills marquee, testimonial carousel
+- Contact form (mailto), copy-to-clipboard email, live local clock
+- Installable PWA with offline support
+- Respects `prefers-reduced-motion`, keyboard friendly, zero dependencies, no build step
 
-## Run locally
+## ✦ Make it yours
 
-Any static server works:
+1. Edit the text in `index.html`.
+2. Edit the `projects` and `quotes` arrays at the top of `app.js`.
+3. Change the colors in the `:root` block of `styles.css`.
+4. Replace `logo.svg` and the icon PNGs.
+5. Deploy anywhere static: GitHub Pages, Netlify, Vercel, Cloudflare Pages.
 
 ```bash
-npx serve .
+npx serve .   # run locally
 ```
 
-## Stack
+## ✦ License
 
-Vanilla HTML, CSS and JavaScript. No build step. QR codes by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
+[MIT](LICENSE). Free for personal and commercial use. A credit back is appreciated, never required.
 
 ---
 
-© RITM · [TheRITM.cv](https://TheRITM.cv)
+<p align="center">Crafted by <a href="https://TheRITM.cv"><b>RITM</b></a></p>

@@ -1,140 +1,187 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Wher — وسیله‌م کجاست؟</title>
-  <meta name="description" content="هر وسیله‌ای رو با عکس و جاش ثبت کن و در یک ثانیه پیداش کن.">
-  <meta name="theme-color" content="#0b0816">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Kian Arvand — Creative Developer</title>
+  <meta name="description" content="Kian Arvand is a creative developer crafting interactive web experiences, motion, and design systems.">
+  <meta name="theme-color" content="#07060d">
+  <meta property="og:title" content="Kian Arvand — Creative Developer">
+  <meta property="og:description" content="Interactive web experiences, motion and design systems.">
+  <meta property="og:image" content="icon-512.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="aurora" aria-hidden="true"></div>
+  <div class="loader" id="loader"><span class="loader-count" id="loaderCount">0</span><span class="loader-name">KIAN ARVAND</span></div>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
-  <header class="top">
-    <div class="brand">
-      <img src="logo.svg" alt="" width="40" height="40">
-      <div>
-        <h1>Wher</h1>
-        <p>وسیله‌م کجاست؟</p>
-      </div>
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" data-magnetic><img src="logo.svg" alt="" width="34" height="34"><span>Kian<b>.</b></span></a>
+    <nav class="links">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="kbd" id="cmdBtn" title="Command palette">⌘K</button>
+      <button class="theme" id="themeBtn" aria-label="Toggle theme" data-magnetic>
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
     </div>
-    <button id="installBtn" class="chip" hidden>نصب اپ</button>
   </header>
 
-  <main>
-    <section class="search-wrap">
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24-1.42 1.42-4.24-4.25A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
-        <input id="q" type="search" placeholder="دنبال چی می‌گردی؟ مثلاً شارژر" autocomplete="off">
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow reveal"><span class="dot"></span> Available for freelance — Q1 2027</p>
+      <h1 class="hero-title" aria-label="I build digital experiences people remember">
+        <span class="line"><span>I build digital</span></span>
+        <span class="line"><span>experiences <em class="grad" id="rotator">people remember</em></span></span>
+      </h1>
+      <p class="hero-sub reveal">Creative developer &amp; motion designer based in Berlin. Ten years turning bold ideas into fast, accessible, unforgettable products for studios, startups and brands.</p>
+      <div class="hero-cta reveal">
+        <a href="#work" class="btn primary" data-magnetic>See selected work <span>→</span></a>
+        <a href="#contact" class="btn ghost" data-magnetic>Let's talk</a>
       </div>
-      <div class="stats" id="stats"></div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
     </section>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-view="items" role="tab">وسایل</button>
-      <button class="tab" data-view="places" role="tab">مکان‌ها</button>
-      <button class="tab" data-view="settings" role="tab">تنظیمات</button>
-    </nav>
-
-    <section id="view-items" class="view">
-      <div class="chips" id="placeFilter"></div>
-      <div class="grid" id="items"></div>
-      <div class="empty" id="itemsEmpty" hidden>
-        <img src="logo.svg" alt="" width="96" height="96">
-        <h2>هنوز چیزی ثبت نکردی</h2>
-        <p>اولین وسیله رو اضافه کن تا دیگه هیچ‌وقت دنبالش نگردی.</p>
-        <button class="btn primary" data-action="add">افزودن اولین وسیله</button>
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Skills">
+      <div class="track">
+        <span>WebGL</span><i>✦</i><span>Three.js</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>GSAP</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Figma</span><i>✦</i><span>Node.js</span><i>✦</i><span>Motion</span><i>✦</i><span>Accessibility</span><i>✦</i>
+        <span>WebGL</span><i>✦</i><span>Three.js</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>GSAP</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Figma</span><i>✦</i><span>Node.js</span><i>✦</i><span>Motion</span><i>✦</i><span>Accessibility</span><i>✦</i>
       </div>
     </section>
 
-    <section id="view-places" class="view" hidden>
-      <form id="placeForm" class="row-form">
-        <input id="placeName" placeholder="مکان جدید: مثلاً اتاق خواب › کمد › کشوی دوم" required>
-        <button class="btn primary">افزودن</button>
-      </form>
-      <div class="list" id="places"></div>
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat reveal"><b data-count="10">0</b><span>years crafting</span></div>
+      <div class="stat reveal"><b data-count="84">0</b><span>projects shipped</span></div>
+      <div class="stat reveal"><b data-count="27">0</b><span>awards &amp; mentions</span></div>
+      <div class="stat reveal"><b data-count="99">0</b><span>Lighthouse avg.</span></div>
     </section>
 
-    <section id="view-settings" class="view" hidden>
-      <div class="card settings">
-        <h3>پشتیبان‌گیری</h3>
-        <p>همه‌ی اطلاعاتت فقط روی همین گوشی ذخیره می‌شه. هر از گاهی یه نسخه‌ی پشتیبان بگیر.</p>
-        <div class="btns">
-          <button class="btn" id="exportBtn">خروجی گرفتن</button>
-          <label class="btn">ورود فایل<input type="file" id="importFile" accept="application/json" hidden></label>
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2 class="reveal">Selected work</h2>
+        <div class="filters reveal" id="filters">
+          <button class="active" data-f="all">All</button>
+          <button data-f="web">Web</button>
+          <button data-f="3d">3D</button>
+          <button data-f="brand">Brand</button>
         </div>
       </div>
-      <div class="card settings">
-        <h3>پاک کردن همه چیز</h3>
-        <p>همه‌ی وسایل و مکان‌ها برای همیشه حذف می‌شن.</p>
-        <button class="btn danger" id="wipeBtn">حذف همه</button>
-      </div>
-      <div class="card settings about">
-        <img src="logo.svg" alt="" width="56" height="56">
-        <div>
-          <h3>Wher نسخه ۱.۰</h3>
-          <p>طراحی و توسعه: <a href="https://TheRITM.cv" target="_blank" rel="noopener">RITM</a></p>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about">
+      <div class="section-head"><span class="num">02</span><h2 class="reveal">About</h2></div>
+      <div class="about-grid">
+        <div class="portrait reveal" data-tilt>
+          <div class="portrait-inner">
+            <svg viewBox="0 0 200 240" aria-hidden="true">
+              <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98cff"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
+              <circle cx="100" cy="88" r="44" fill="url(#pg)"/>
+              <path d="M24 240c4-56 38-90 76-90s72 34 76 90z" fill="url(#pg)" opacity=".85"/>
+            </svg>
+            <span class="tag">Kian · 31 · Berlin</span>
+          </div>
         </div>
+        <div class="about-text">
+          <p class="lead reveal">I sit where design meets engineering. I prototype in code, obsess over the last 10% of polish, and believe great interfaces should feel <em>alive</em>.</p>
+          <p class="reveal">Before going independent I led the creative tech team at a Berlin studio, shipping launches for automotive, fashion and music clients. Today I partner with teams who want something that looks unlike anything else and still loads in under a second.</p>
+          <div class="skills reveal">
+            <div><h4>Build</h4><p>TypeScript, React, Next.js, Astro, Node, WebGL, GLSL</p></div>
+            <div><h4>Move</h4><p>GSAP, Framer Motion, Lottie, After Effects, Blender</p></div>
+            <div><h4>Design</h4><p>Figma, design systems, type, creative direction</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
+      <div class="section-head"><span class="num">03</span><h2 class="reveal">Journey</h2></div>
+      <ol class="timeline">
+        <li class="reveal"><time>2024 — now</time><div><h3>Independent</h3><p>Creative development for brands and startups across Europe.</p></div></li>
+        <li class="reveal"><time>2020 — 2024</time><div><h3>Lead Creative Technologist · Nordlicht Studio</h3><p>Built a 6-person team, 30+ campaign sites, two FWA of the Day.</p></div></li>
+        <li class="reveal"><time>2018 — 2020</time><div><h3>Front-end Engineer · Pulse Labs</h3><p>Design system and animation library used by 40 product teams.</p></div></li>
+        <li class="reveal"><time>2016 — 2018</time><div><h3>Junior Developer · Freelance</h3><p>Websites for musicians, cafés and small agencies. Learned everything the hard way.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section quotes">
+      <div class="quote-wrap reveal">
+        <blockquote id="quote">“Kian turned a vague moodboard into the best-performing launch we've ever had.”</blockquote>
+        <cite id="quoteBy">Lena Fischer — Head of Brand, Volta Audio</cite>
+        <div class="quote-dots" id="quoteDots"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="section-head"><span class="num">04</span><h2 class="reveal">Let's build something</h2></div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="lead">Have a project, an idea, or just want to say hi? My inbox is always open.</p>
+          <button class="email" id="copyEmail" data-magnetic>hello@kianarvand.dev <span>Copy</span></button>
+          <div class="socials">
+            <a href="#" data-magnetic>GitHub</a><a href="#" data-magnetic>Dribbble</a><a href="#" data-magnetic>LinkedIn</a><a href="#" data-magnetic>X</a>
+          </div>
+          <p class="clock">Berlin · <span id="clock">--:--</span></p>
+        </div>
+        <form class="form reveal" id="form">
+          <label><span>Name</span><input name="name" required autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Budget</span>
+            <div class="pills" id="budget">
+              <button type="button" class="active">&lt; €5k</button><button type="button">€5–15k</button><button type="button">€15k+</button>
+            </div>
+          </label>
+          <label><span>Message</span><textarea name="msg" rows="4" required></textarea></label>
+          <button class="btn primary" data-magnetic>Send message <span>↗</span></button>
+        </form>
       </div>
     </section>
   </main>
 
-  <button class="fab" data-action="add" aria-label="افزودن وسیله">
-    <svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
-  </button>
+  <footer class="footer">
+    <span>© <span id="year"></span> Kian Arvand. A fictional person.</span>
+    <a href="#top" data-magnetic>Back to top ↑</a>
+  </footer>
 
   <a class="watermark" href="https://TheRITM.cv" target="_blank" rel="noopener">TheRITM.cv</a>
 
-  <!-- Item sheet -->
-  <dialog id="itemSheet" class="sheet">
-    <form id="itemForm" method="dialog">
-      <div class="sheet-head">
-        <h2 id="sheetTitle">وسیله‌ی جدید</h2>
-        <button type="button" class="icon-btn" data-close aria-label="بستن">✕</button>
-      </div>
-      <label class="photo-pick" id="photoPick">
-        <img id="photoPreview" alt="" hidden>
-        <span id="photoHint">📷 عکس بگیر یا انتخاب کن</span>
-        <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
-      </label>
-      <label class="field"><span>اسم وسیله</span><input id="fName" required placeholder="مثلاً هارد اکسترنال"></label>
-      <label class="field"><span>کجاست؟</span>
-        <input id="fPlace" list="placeList" required placeholder="انتخاب یا تایپ مکان">
-        <datalist id="placeList"></datalist>
-      </label>
-      <label class="field"><span>برچسب‌ها</span><input id="fTags" placeholder="با کاما جدا کن: برق، کابل"></label>
-      <label class="field"><span>یادداشت</span><textarea id="fNote" rows="2" placeholder="هر توضیحی که کمک کنه"></textarea></label>
-      <div class="sheet-actions">
-        <button type="button" class="btn danger" id="deleteItem" hidden>حذف</button>
-        <button type="submit" class="btn primary grow">ذخیره</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- QR sheet -->
-  <dialog id="qrSheet" class="sheet">
-    <div class="sheet-head">
-      <h2 id="qrTitle">برچسب QR</h2>
-      <button type="button" class="icon-btn" data-close aria-label="بستن">✕</button>
-    </div>
-    <div id="qrBox" class="qr-box"></div>
-    <p class="muted center">این برچسب رو چاپ کن و بچسبون روی جعبه یا کشو. با اسکنش، همه‌ی وسایل داخلش رو می‌بینی.</p>
-    <div class="sheet-actions">
-      <button class="btn primary grow" id="printQr">چاپ / ذخیره</button>
+  <!-- Project modal -->
+  <dialog id="modal" class="modal">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div class="modal-art" id="mArt"></div>
+    <div class="modal-body">
+      <span class="modal-cat" id="mCat"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <ul class="modal-meta" id="mMeta"></ul>
     </div>
   </dialog>
 
-  <div class="toast" id="toast" role="status"></div>
+  <!-- Command palette -->
+  <dialog id="cmd" class="cmd">
+    <input id="cmdInput" placeholder="Type a command or search…" autocomplete="off">
+    <ul id="cmdList"></ul>
+  </dialog>
 
-  <script src="qrcode.js"></script>
+  <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>
 </html>
